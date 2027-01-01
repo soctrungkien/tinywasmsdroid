@@ -1562,23 +1562,11 @@ class Bridge:
         self.net_lock = threading.RLock()
         self.web_lock = threading.RLock()
 
-    # The project's own GitHub Pages site may use the loopback helper without
-    # extra flags; browsers send Origin: https://soctrungkien.github.io with
-    # Referrer-Policy: strict-origin-when-cross-origin on that cross-origin call.
-    DEFAULT_ORIGINS = ("https://soctrungkien.github.io", "http://soctrungkien.github.io")
-
+    # Any web page may use this loopback helper: no CORS/origin block.
+    # The Host header is still checked to be 127.0.0.1/localhost (DNS rebinding
+    # guard), and the helper only listens on 127.0.0.1.
     def origin_ok(self, origin):
-        if not origin:
-            return True
-        if origin in self.allow_origins or origin in self.DEFAULT_ORIGINS or self.allow_any:
-            return True
-        try:
-            u = urllib.parse.urlparse(origin)
-            if u.scheme in ("http", "https") and u.hostname in ("localhost", "127.0.0.1", "::1"):
-                return True
-        except Exception:
-            pass
-        return False
+        return True
 
     def upload(self, guest_path, data):
         gp = urllib.parse.unquote(guest_path or "")

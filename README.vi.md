@@ -30,7 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/he
 irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python -
 ```
 
-Trợ lý cho phép localhost, 127.0.0.1, ::1 và nguồn GitHub Pages của dự án (`https://soctrungkien.github.io`, kể cả `Referrer-Policy: strict-origin-when-cross-origin`); nếu deploy ở host khác, bật với `--allow-origin https://host-cua-ban`. Không có trợ lý thì mạng HTTP/HTTPS và WebView vẫn chạy bằng JavaScript của trang (iframe Chrome), chịu quy tắc CORS của trình duyệt.
+Trợ lý **chấp nhận mọi nguồn** (không chặn CORS/origin), nên dùng được từ GitHub Pages, localhost hay bất kỳ host tĩnh nào không cần cờ; vẫn chỉ nghe `127.0.0.1` và kiểm tra `Host`. Chỉ bật trợ lý khi bạn muốn chia sẻ mạng & Chrome của máy cho một trang web. `--allow-origin` / `--allow-any-origin` vẫn được giữ để tương thích. Không có trợ lý thì mạng HTTP/HTTPS và WebView vẫn chạy bằng JavaScript của trang (iframe Chrome), chịu quy tắc CORS của trình duyệt.
 
 ## Build trên máy khác
 
