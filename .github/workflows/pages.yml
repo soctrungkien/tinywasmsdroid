@@ -19,7 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        run: |
+          # This repository uses SHA-256 objects; git clone by branch avoids
+          # checkout@v4's fetch-by-OID race just after a push.
+          for i in 1 2 3 4 5; do
+            if git clone --depth 1 "https://github.com/${{ github.repository }}.git" .; then exit 0; fi
+            echo "checkout attempt $i failed, retrying..."
+            sleep 20
+          done
+          exit 1
 
       - name: Install Rust (wasm32 target)
         uses: dtolnay/rust-toolchain@stable
