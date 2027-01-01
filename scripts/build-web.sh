@@ -81,6 +81,10 @@ PF=${PF:-$TOOLS/android-11/android.jar}
 # Java changes (e.g. clipboard events to the host) are always in the browser
 # build, on a developer's machine and in CI alike.
 if [ -x "$BT/aapt2" ] && [ -f "$PF" ] && [ -f "$BT/lib/d8.jar" ]; then
+  if [ ! -f "$TOOLS/fwstubs.jar" ]; then
+    say "Building framework stubs for hidden Android APIs"
+    python3 "$SRC/tools/dev/dexstub.py" "$TOOLS/fwstubs.jar" "$IMAGE"/system/framework/classes*.dex
+  fi
   say "Rebuilding java/tinydroid into the system image"
   (cd "$SRC" && SYS="$IMAGE" WSYS="$WORK/no-image-win" bash tools/dev/java.sh)
 else
