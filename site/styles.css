@@ -432,7 +432,6 @@ kbd {
 }
 .data-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .data-actions .mini-btn { padding: 8px 11px; }
-#budget-sel { cursor: pointer; }
 .danger-row { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, .1); }
 .danger-row > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .danger-row b { font-size: 12.5px; color: #e2e8f0; }

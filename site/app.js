@@ -524,7 +524,8 @@
         '<p>' + T('hDownHint') + '</p>' +
         '<p class="helper-cmd"><code>python3 tinywasm-helper.py</code></p>' +
         '<p>' + T('hOneCmd') + '</p>' +
-        '<p class="helper-cmd"><code>curl http://' + esc(host) + '/health</code></p>';
+        '<p class="helper-cmd"><code>curl http://' + esc(host) + '/health</code></p>' +
+        (location.protocol === 'https:' ? '<p>' + T('hLna') + '</p>' : '');
     }
   }
   helperRecheck.addEventListener('click', () => {
@@ -804,15 +805,6 @@
     }
     return out;
   }
-  const budgetSel = $('budget-sel');
-  const params0 = new URLSearchParams(location.search);
-  const budget0 = +params0.get('budget');
-  if (budget0 && budgetSel) budgetSel.value = String(budget0);
-  if (budgetSel) budgetSel.addEventListener('change', () => {
-    const u = new URL(location.href);
-    u.searchParams.set('budget', budgetSel.value);
-    location.assign(u.href);
-  });
   exportBtn.addEventListener('click', () => {
     if (!state.ready) return;
     toast(T('exportStart'), '', 5000);
