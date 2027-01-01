@@ -1562,10 +1562,15 @@ class Bridge:
         self.net_lock = threading.RLock()
         self.web_lock = threading.RLock()
 
+    # The project's own GitHub Pages site may use the loopback helper without
+    # extra flags; browsers send Origin: https://soctrungkien.github.io with
+    # Referrer-Policy: strict-origin-when-cross-origin on that cross-origin call.
+    DEFAULT_ORIGINS = ("https://soctrungkien.github.io", "http://soctrungkien.github.io")
+
     def origin_ok(self, origin):
         if not origin:
             return True
-        if origin in self.allow_origins or self.allow_any:
+        if origin in self.allow_origins or origin in self.DEFAULT_ORIGINS or self.allow_any:
             return True
         try:
             u = urllib.parse.urlparse(origin)
@@ -1809,6 +1814,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def _origin_ok(self):
         origin = self.headers.get("Origin")
+        if not origin:
+            # Some clients send only Referer (often just the origin under
+            # strict-origin-when-cross-origin).
+            u = urllib.parse.urlparse(self.headers.get("Referer") or "")
+            origin = u.scheme + "://" + u.netloc if u.scheme and u.netloc else None
         return BRIDGE.origin_ok(origin)
 
     def _guard(self):
@@ -1816,7 +1826,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(403, "host not allowed\n", cors=False)
             return False
         if not self._origin_ok():
-            self._send(403, "origin not allowed (start the helper with --allow-origin <url>)\n", cors=False)
+            origin = self.headers.get("Origin") or self.headers.get("Referer") or "<url>"
+            self._send(403, ("origin not allowed: %s (start the helper with --allow-origin %s)\n" % (origin, origin)).encode("utf-8"), cors=False)
             return False
         return True
 

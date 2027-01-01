@@ -29,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/he
 irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python -
 ```
 
-Without the helper, app HTTP/HTTPS networking and WebView still work through the page's own JavaScript (Chrome iframe), subject to browser CORS rules.
+The helper allows `localhost`, `127.0.0.1`, `::1` and this project's GitHub Pages origin (`https://soctrungkien.github.io`, including `Referrer-Policy: strict-origin-when-cross-origin`); for any other static host, start it with `--allow-origin https://your-host`. Without the helper, app HTTP/HTTPS networking and WebView still work through the page's own JavaScript (Chrome iframe), subject to browser CORS rules.
 
 ## Build on another computer
 
