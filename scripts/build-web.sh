@@ -48,8 +48,6 @@ find_image() {
   done
   return 1
 }
-IMAGE=$(find_image) || die "No Tinydroid system image found. Put one in \$HOME/tinydroid/image or set TINYDROID_IMAGE=/path/to/image (see README.md)."
-[ -f "$IMAGE/NOTICE.txt" ] || die "$IMAGE/NOTICE.txt is missing; licences.sh needs the notices that come with the image."
 say "Checking upstream Tinydroid source"
 bash "$ROOT/scripts/fetch-upstream.sh"
 IMAGE=$(find_image) || die "No Tinydroid system image found. Put one in \$HOME/tinydroid/image or set TINYDROID_IMAGE=/path/to/image (see README.md)."
