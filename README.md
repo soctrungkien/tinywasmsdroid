@@ -18,18 +18,18 @@ python3 tinywasm-helper.py      # Windows: py tinywasm-helper.py
 curl http://127.0.0.1:8765/health
 ```
 
-Or pull the helper straight from GitHub and run it in **one command** (no clone needed):
+Or pull the **PowerShell / shell launcher** straight from GitHub and run it in **one command** (no clone, no local Python install needed — `run-helper.ps1` downloads portable Python if Windows has none):
 
 ```bash
 # Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python3 -
+curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/run-helper.sh | bash
 ```
 ```powershell
 # Windows PowerShell
-irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python -
+irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/run-helper.ps1 | iex
 ```
 
-The helper accepts **any origin** (no CORS/origin block), so it works from GitHub Pages, localhost or any static host without flags; it still listens only on `127.0.0.1` and checks the `Host` header. Only start it when you intend to share your computer's network and Chrome engine with a web page. `--allow-origin` / `--allow-any-origin` are still accepted for compatibility. Without the helper, app HTTP/HTTPS networking and WebView still work through the page's own JavaScript (Chrome iframe), subject to browser CORS rules.
+The helper accepts **any origin** (CORS allow-all, `Access-Control-Allow-Private-Network: true`), listens only on `127.0.0.1`, and checks the `Host` header. Chrome still blocks a public HTTPS page from reaching `127.0.0.1` until you allow **Local network access** for the site (address bar → site settings → Local network access → Allow); `strict-origin-when-cross-origin` is only the Referrer-Policy, not the block. Opening `http://localhost:8080` needs no permission. Only start the helper when you intend to share your computer's network and Chrome engine with a web page. Without the helper, app HTTP/HTTPS networking and WebView still work through the page's own JavaScript (Chrome iframe), subject to browser CORS rules.
 
 ## Build on another computer
 

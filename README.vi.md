@@ -23,14 +23,14 @@ Hoặc tải trợ lý từ GitHub và chạy bằng **một lệnh** (không c�
 
 ```bash
 # Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python3 -
+curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/run-helper.sh | bash
 ```
 ```powershell
-# Windows PowerShell
-irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python -
+# Windows PowerShell (tự tải Python portable nếu máy chưa có)
+irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/run-helper.ps1 | iex
 ```
 
-Trợ lý **chấp nhận mọi nguồn** (không chặn CORS/origin), nên dùng được từ GitHub Pages, localhost hay bất kỳ host tĩnh nào không cần cờ; vẫn chỉ nghe `127.0.0.1` và kiểm tra `Host`. Chỉ bật trợ lý khi bạn muốn chia sẻ mạng & Chrome của máy cho một trang web. `--allow-origin` / `--allow-any-origin` vẫn được giữ để tương thích. Không có trợ lý thì mạng HTTP/HTTPS và WebView vẫn chạy bằng JavaScript của trang (iframe Chrome), chịu quy tắc CORS của trình duyệt.
+Trợ lý **chấp nhận mọi nguồn** (CORS allow-all, `Access-Control-Allow-Private-Network: true`), chỉ nghe `127.0.0.1` và kiểm tra `Host`. Chrome vẫn chặn trang HTTPS công khai gọi `127.0.0.1` cho tới khi bạn cho phép **Local network access** cho site (thanh địa chỉ → Cài đặt trang → Local network access → Allow); `strict-origin-when-cross-origin` chỉ là Referrer-Policy, không phải nguyên nhân chặn. Mở `http://localhost:8080` thì không cần quyền. Chỉ bật trợ lý khi bạn muốn chia sẻ mạng & Chrome của máy cho một trang web. `--allow-origin` / `--allow-any-origin` vẫn được giữ để tương thích. Không có trợ lý thì mạng HTTP/HTTPS và WebView vẫn chạy bằng JavaScript của trang (iframe Chrome), chịu quy tắc CORS của trình duyệt.
 
 ## Build trên máy khác
 

@@ -199,7 +199,7 @@ for f in index.html styles.css i18n.js app.js favicon.svg manifest.webmanifest s
 done
 # Optional host helper: app networking, WebView engine and uploads. It is run
 # by hand on the computer, not fetched by the page, so it is not in the service worker cache.
-for f in tinywasm-helper.py run-helper.cmd run-helper.sh; do
+for f in tinywasm-helper.py run-helper.cmd run-helper.ps1 run-helper.sh; do
   cp "$SRC/helper/$f" "$OUT/$f"
 done
 chmod +x "$OUT/run-helper.sh" "$OUT/tinywasm-helper.py"

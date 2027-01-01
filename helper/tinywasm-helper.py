@@ -1770,11 +1770,18 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _cors(self, ok=True):
-        self.send_header("Access-Control-Allow-Origin", "*" if ok else "null")
+        # Allow any web origin and Chrome's Local Network Access (Private
+        # Network Access) preflight. Reflect Origin when present so both
+        # credentialless fetches and strict browsers accept the answer.
+        origin = self.headers.get("Origin") or ""
+        self.send_header("Access-Control-Allow-Origin", origin if ok and origin else ("*" if ok else "null"))
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, *")
         self.send_header("Access-Control-Allow-Private-Network", "true")
-        self.send_header("Access-Control-Max-Age", "600")
+        self.send_header("Access-Control-Max-Age", "86400")
+        self.send_header("Vary", "Origin")
+        self.send_header("Cross-Origin-Resource-Policy", "cross-origin")
+        self.send_header("Timing-Allow-Origin", "*")
         self.send_header("Cache-Control", "no-store")
 
     def _send(self, code, body, ctype="text/plain; charset=utf-8", cors=True):
