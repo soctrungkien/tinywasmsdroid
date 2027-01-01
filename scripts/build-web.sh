@@ -41,7 +41,7 @@ mkdir -p "$WORK" "$APKS" "$TARGET"
 find_image() {
   local c
   for c in "${TINYDROID_IMAGE:-}" "$ROOT/image" "$HOME/tinydroid/image" /root/tinydroid/image; do
-    if [ -n "$c" ] && [ -f "$c/system/framework/tinydroid.dex" ] && [ -f "$c/system/app/home.apk" ]; then
+    if [ -n "$c" ] && [ -f "$c/system/app/home.apk" ] && { [ -f "$c/system/framework/tinydroid.dex" ] || [ -f "$c/system/framework/classes.dex" ]; }; then
       (cd "$c" && pwd)
       return 0
     fi

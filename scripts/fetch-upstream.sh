@@ -39,7 +39,7 @@ if [ ! -f "$JDK" ]; then
   fi
 fi
 
-if [ "${TINYWASM_FETCH_UPSTREAM:-0}" != 1 ] && [ -f "$IMAGE/system/framework/tinydroid.dex" ] && [ -f "$IMAGE/system/app/home.apk" ]; then
+if [ "${TINYWASM_FETCH_UPSTREAM:-0}" != 1 ] && [ -f "$IMAGE/system/app/home.apk" ] && { [ -f "$IMAGE/system/framework/tinydroid.dex" ] || [ -f "$IMAGE/system/framework/classes.dex" ]; }; then
   say "Using existing Tinydroid system image: $IMAGE (OpenJDK source cached at $JDK)"
   exit 0
 fi
