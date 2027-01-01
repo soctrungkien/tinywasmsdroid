@@ -1,0 +1,12 @@
+[package]
+name = "tinydroid-web"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tinydroid-core = { path = "../core", default-features = false }
+miniz_oxide = "0.8"

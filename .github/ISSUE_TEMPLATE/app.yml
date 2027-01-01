@@ -1,0 +1,26 @@
+name: An app does not work
+description: It does not open, crashes, looks wrong or is slow
+labels: [app]
+body:
+  - type: input
+    id: app
+    attributes: { label: App and version, placeholder: "Markor 2.14.1 (net.gsantner.markor)" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Where to get it, description: "A link to the APK, to F-Droid or to the source. Please do not attach APKs that you may not pass on." }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: What you did, what happened, and what should have happened }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: Tinydroid version and operating system, placeholder: "0.11.0, Windows 11 24H2" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "`storage/tinydroid.log`, or what `adb logcat` prints. It can contain what the app wrote about you: look through it first and take out what is private."
+      render: text

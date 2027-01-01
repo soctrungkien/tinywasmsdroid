@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TinyWasmDroid — Android apps in your browser</title>
+<meta name="description" content="TinyWasmDroid runs Android APKs locally in a browser tab using the Tinydroid runtime compiled to WebAssembly. Open an APK or try the bundled demos; nothing is uploaded.">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="logo-bg" x1="10" y1="8" x2="118" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset=".52" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="logo-eye" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ECFEFF"/>
+      <stop offset="1" stop-color="#A5F3FC"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#logo-bg)"/>
+      <path d="M45 46 36 31M83 46l9-15" fill="none" stroke="#081120" stroke-width="7" stroke-linecap="round"/>
+      <path d="M35 67a29 29 0 0 1 58 0v1H35z" fill="#081120"/>
+      <circle cx="51" cy="55" r="4.2" fill="url(#logo-eye)"/>
+      <circle cx="77" cy="55" r="4.2" fill="url(#logo-eye)"/>
+      <rect x="29" y="75" width="70" height="24" rx="12" fill="#050b16"/>
+      <rect x="41" y="84" width="22" height="6" rx="3" fill="#5EEAD4"/>
+      <circle cx="72" cy="87" r="3.4" fill="#38BDF8"/>
+      <circle cx="83" cy="87" r="3.4" fill="#818CF8"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip-link" href="#console" data-i18n="skip">Skip to the device</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="TinyWasmDroid home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 128 128"><use href="#logo"/></svg>
+      </span>
+      <span class="brand-text">Tiny<strong>Wasm</strong>Droid</span>
+      <span class="brand-tag">web</span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#limits" data-i18n="navLimits">Limits</a>
+      <a href="#licenses" data-i18n="navLicenses">Licenses</a>
+      <button class="lang-btn" id="lang-btn" type="button" title="Language" aria-label="Language">EN / VI</button>
+      <a class="topnav-github" href="https://github.com/soctrungkien/tinywasmsdroid" target="_blank" rel="noopener" aria-label="TinyWasmDroid on GitHub" title="TinyWasmDroid on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.27-5.13 5.54.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">TINYDROID RUNTIME · WEBASSEMBLY · ANDROID 11</span></p>
+      <h1 id="hero-title"><span data-i18n="heroTitle1">Android apps,</span><br><span class="grad" data-i18n="heroTitle2">right in this tab.</span></h1>
+      <p class="lede" data-i18n="lede">A tiny Android-compatible runtime, compiled to WebAssembly and running entirely on this computer. Open an APK, draw, type, explore — no install, no account, no cloud.</p>
+    </div>
+    <div class="hero-facts" aria-label="At a glance">
+      <div><b>~50 MB</b><span data-i18n="factRam">RAM on the home screen</span></div>
+      <div><b>0</b><span data-i18n="factUpload">APKs uploaded</span></div>
+      <div><b>100%</b><span data-i18n="factLocal">in this browser tab</span></div>
+    </div>
+  </section>
+
+  <section class="console" id="console" aria-label="TinyWasmDroid device console">
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="glass">
+          <canvas id="screen" width="720" height="1280" tabindex="0" aria-label="Android device screen"></canvas>
+          <div class="webview-layer" id="webview-layer" hidden></div>
+          <input id="type" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Text input for the Android app" tabindex="-1">
+          <div class="screen-note" id="note" hidden role="status"></div>
+          <div class="boot" id="boot" role="status" aria-live="polite">
+            <div class="boot-mark" aria-hidden="true">
+              <svg viewBox="0 0 128 128"><use href="#logo"/></svg>
+            </div>
+            <strong class="boot-title" id="boot-title" data-i18n="bootTitle">Powering on the device</strong>
+            <p class="boot-sub" id="boot-sub" data-i18n="bootSub">Loading the runtime and system packs…</p>
+            <div class="boot-bar is-indeterminate" id="boot-bar"><i id="boot-fill"></i></div>
+            <span class="boot-pct" id="boot-pct"></span>
+            <button class="boot-action" id="boot-reload" type="button" hidden data-i18n="reloadPage">Reload the page</button>
+          </div>
+        </div>
+        <div class="phone-nav" role="group" aria-label="Navigation and display controls">
+          <button class="navbtn nav-back-home" id="nav-back" type="button" title="Back" aria-label="Back" data-key="4" data-i18n-title="backTitle">
+            <svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+          </button>
+          <button class="navbtn nav-back-home" id="nav-home" type="button" title="Home" aria-label="Home" data-key="3" data-i18n-title="homeTitle">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/></svg>
+          </button>
+          <span class="navgap" aria-hidden="true"></span>
+          <button class="navbtn" id="rot" type="button" title="Rotate screen" aria-label="Rotate screen" data-i18n-title="rotTitle">
+            <svg viewBox="0 0 24 24"><path d="M16.5 3.5H20v3.5M20 3.5l-4 4M7.5 20.5H4V17M4 20.5l4-4M4.8 9A7.5 7.5 0 0 1 17 6.2M19.2 15A7.5 7.5 0 0 1 7 17.8"/></svg>
+          </button>
+          <button class="navbtn" id="kb" type="button" title="Show keyboard" aria-label="Show keyboard" data-i18n-title="kbTitle">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M6.2 9.5h.01M10 9.5h.01M14 9.5h.01M17.8 9.5h.01M6.2 13.5h.01M17.8 13.5h.01M9.5 13.5h5"/></svg>
+          </button>
+          <button class="navbtn" id="full" type="button" title="Fullscreen" aria-label="Enter fullscreen" data-i18n-title="fullTitle">
+            <svg viewBox="0 0 24 24"><path d="M8.5 3.5H5.5a2 2 0 0 0-2 2v3M20.5 8.5v-3a2 2 0 0 0-2-2h-3M15.5 20.5h3a2 2 0 0 0 2-2v-3M3.5 15.5v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <span><kbd>Click</kbd> <span data-i18n="footClick">the screen to focus it</span></span>
+        <span><kbd>Right-click</kbd> <span data-i18n="footBack">goes Back</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="footEsc">goes Back</span></span>
+        <span><kbd>Scroll</kbd> <span data-i18n="footScroll">swipes lists</span></span>
+      </div>
+    </div>
+
+    <aside class="workbench" aria-label="Device controls and information">
+      <section class="card monitor" aria-labelledby="status-title">
+        <p class="card-kicker" data-i18n="liveDevice">LIVE DEVICE</p>
+        <div class="status-row">
+          <span class="status-dot is-booting" id="status-dot" aria-hidden="true"></span>
+          <h2 id="status-title" data-i18n="powering">Powering on…</h2>
+          <span class="status-chip" id="status-chip" data-i18n="booting">Booting</span>
+        </div>
+        <p class="status-sub" id="status-sub" data-i18n="statusSub">Android 11 (API 30) · WebAssembly runtime</p>
+
+        <div class="mem-block">
+          <div class="mem-top">
+            <div class="mem-big"><b id="mem-value">0</b><span>MB</span></div>
+            <p class="mem-label"><span data-i18n="memoryInUse">Memory in use</span><br><span id="mem-note" data-i18n="memoryNote">for Android and the open app · max 2 GB</span></p>
+          </div>
+          <div class="meter" id="meter" role="img" aria-label="Memory use">
+            <div class="meter-track"><i id="mem-fill"></i></div>
+            <div class="meter-ticks" id="mem-ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <dl class="stat-grid">
+          <div><dt data-i18n="statClasses">Classes</dt><dd id="stat-classes">—</dd></div>
+          <div><dt data-i18n="statThreads">Threads</dt><dd id="stat-threads">—</dd></div>
+          <div><dt data-i18n="statFps">Frames/s</dt><dd id="stat-fps">—</dd></div>
+          <div id="storage-stat" title="Bytes kept in this browser's storage"><dt data-i18n="statStorage">Storage</dt><dd id="stat-storage">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="card helper" id="helper-card" aria-labelledby="helper-title" data-state="checking">
+        <div class="card-head">
+          <h2 id="helper-title" data-i18n="helperTitle">Host helper (optional)</h2>
+          <span class="mini-tag" id="helper-tag" data-i18n="checking">Checking…</span>
+        </div>
+        <p class="card-sub" id="helper-sub" data-i18n="helperSub">Optional local helper on this computer. With it, apps get raw sockets and full WebView uploads; without it, networking and WebView run through this page’s own JavaScript.</p>
+        <div class="helper-grid">
+          <div class="helper-item" id="helper-net"><span class="helper-dot" aria-hidden="true"></span><div><b data-i18n="helperNet">App network</b><small id="helper-net-val">Not connected</small></div></div>
+          <div class="helper-item" id="helper-web"><span class="helper-dot" aria-hidden="true"></span><div><b data-i18n="helperWeb">WebView engine</b><small id="helper-web-val">Not connected</small></div></div>
+        </div>
+        <div class="helper-help" id="helper-help"></div>
+        <div class="helper-foot">
+          <span data-i18n="helperFoot">Runs only on this computer, bound to 127.0.0.1.</span>
+          <button class="mini-btn" id="helper-recheck" type="button" data-i18n="recheck">Check again</button>
+        </div>
+      </section>
+
+      <section class="card apps" aria-labelledby="apps-title">
+        <div class="card-head">
+          <h2 id="apps-title" data-i18n="openApp">Open an app</h2>
+          <span class="mini-tag" data-i18n="staysLocal">APK · stays local</span>
+        </div>
+        <p class="card-sub" data-i18n="appsSub">Try a bundled demo, or drop APKs, split bundles or a folder from this computer.</p>
+
+        <div class="demo-grid">
+          <button class="demo-card demo-sketch" type="button" data-path="/system/app/sketch.apk" data-name="Tiny Sketch" disabled>
+            <span class="app-icon app-icon-sketch" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="13" fill="#F59E0B"/><circle cx="32.5" cy="14.5" r="5" fill="#FDE68A"/><path d="M11 33.5c4.5-12.5 9.5 4 15-5.5 2-3.4 5-3.7 8-7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20.5" r="2.6" fill="#fff"/></svg>
+            </span>
+            <span class="demo-copy"><b>Tiny Sketch</b><small data-i18n="sketchSub">Doodle &amp; draw</small></span>
+            <span class="demo-go" aria-hidden="true"><span class="sr-only" data-i18n="open">Open</span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+          <button class="demo-card demo-notes" type="button" data-path="/system/app/notes.apk" data-name="Pocket Notes" disabled>
+            <span class="app-icon app-icon-notes" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="13" fill="#1D4ED8"/><rect x="12" y="9.5" width="24" height="29" rx="4.5" fill="#fff"/><path d="M17 18h14M17 24h14M17 30h7" stroke="#93C5FD" stroke-width="2.3" stroke-linecap="round"/><circle cx="30.5" cy="32" r="3.2" fill="#F59E0B"/></svg>
+            </span>
+            <span class="demo-copy"><b>Pocket Notes</b><small data-i18n="notesSub">Type &amp; save notes</small></span>
+            <span class="demo-go" aria-hidden="true"><span class="sr-only" data-i18n="open">Open</span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <label class="sr-only" for="apk" data-i18n="chooseApkAria">Choose APK files or app bundles</label>
+          <input class="sr-only" id="apk" type="file" multiple accept=".apk,.xapk,.apks,.apkm,.apk+,.zip,application/vnd.android.package-archive,application/zip,application/octet-stream">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          </div>
+          <div class="drop-copy">
+            <b data-i18n="dropTitle">Drop APKs or a bundle here</b>
+            <span data-i18n-html="dropCopy"><code>.apk</code>, loose split sets, <code>.xapk</code>, <code>.apks</code>, <code>.apkm</code>, <code>.apk+</code>, <code>.zip</code>. Read locally, never uploaded.</span>
+          </div>
+          <button class="btn btn-primary" id="pick" type="button" disabled data-i18n="chooseApk">Choose APK</button>
+        </div>
+        <p class="card-foot" id="install-hint" data-i18n-html="installHint">APKs and bundles stay in this browser until installed. Split sets picked as separate <code>.apk</code> files are packed into a bundle automatically. Large apps can take a while on first launch.</p>
+      </section>
+
+      <section class="card data-card" id="data-card" aria-labelledby="data-title">
+        <div class="card-head">
+          <h2 id="data-title" data-i18n="dataTitle">Logcat in DevTools</h2>
+          <span class="mini-tag" data-i18n="f12Tag">F12 console</span>
+        </div>
+        <p class="card-sub" data-i18n-html="dataSub">Logcat and runtime messages are written to the browser console instead of this page. Press <kbd>F12</kbd> and look for the <code>[logcat]</code> lines.</p>
+        <div class="data-actions">
+          <label class="budget-label" for="budget-sel" data-i18n="budgetLabel">Memory budget</label>
+          <select class="mini-btn" id="budget-sel" title="Memory budget">
+            <option value="512">512 MB</option>
+            <option value="1024">1024 MB</option>
+            <option value="2048" selected>2048 MB</option>
+          </select>
+          <button class="mini-btn" id="export-data" type="button" data-i18n="exportData">Export data (.zip)</button>
+          <button class="mini-btn" id="import-data" type="button" data-i18n="importData">Import data (.zip)</button>
+          <input class="sr-only" id="import-file" type="file" accept=".zip,application/zip">
+        </div>
+        <div class="danger-row">
+          <div>
+            <b data-i18n="eraseTitle">Erase browser data</b>
+            <span data-i18n="eraseSub">Deletes installed APKs, app data and the virtual device’s storage from this browser.</span>
+          </div>
+          <button class="btn btn-danger" id="wipe-open" type="button" data-i18n="eraseData">Erase data</button>
+        </div>
+      </section>
+
+      <section class="card limits" id="limits" aria-labelledby="limits-title">
+        <div class="card-head">
+          <h2 id="limits-title" data-i18n="limitsTitle">Good to know</h2>
+          <span class="mini-tag" data-i18n="limitsTag">Browser limits</span>
+        </div>
+        <ul class="limit-list">
+          <li data-i18n-html="limitNetwork"><b>Networking runs in the browser.</b> Apps use the web page’s own JavaScript (HTTP/HTTPS through fetch/XHR), subject to the browser’s CORS rules; no helper program is needed.</li>
+          <li data-i18n-html="limitWeb"><b>WebView runs in Chrome on this page.</b> Embedded pages appear inside the browser window; file uploads and same-origin JS bridges work, while cross-origin DOM access is limited by the browser.</li>
+          <li data-i18n-html="limitNative"><b>Native libraries and ARM64 code are emulated.</b> Java, ARM64 code and bundled <code>.so</code> libraries run in the interpreter compiled to WebAssembly, so big apps and 3D games stay slow.</li>
+          <li data-i18n-html="limitFormats"><b>Many package formats.</b> Single <code>.apk</code> files, bundles such as <code>.xapk</code>, <code>.apks</code>, <code>.apkm</code>, <code>.apk+</code> and <code>.zip</code>, and loose split APK sets are accepted; game OBB data inside bundles is unpacked too.</li>
+          <li data-i18n="limitStorage"><b>Browser storage rules.</b> Saved data needs HTTPS or localhost, and memory comes back only when an app closes.</li>
+          <li data-i18n="limitRam"><b>Up to 2 GB of RAM.</b> Set up like a 2 GB phone, but the browser and computer can still run out first; the Java heap stays capped at 512 MB per app.</li>
+          <li data-i18n="limitOne"><b>One device, one tab.</b> If TinyWasmDroid is already open elsewhere, a second tab waits its turn.</li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="underHood">UNDER THE HOOD</span></p>
+      <h2 id="how-title" data-i18n="howTitle">A whole phone, folded into a browser tab</h2>
+    </div>
+    <div class="how-grid">
+      <article class="how-card">
+        <span class="how-num">01</span>
+        <h3 data-i18n="how1Title">No virtual phone</h3>
+        <p data-i18n="how1Body">Tinydroid skips the kernel, bootloader and system server. Android 11’s framework runs on a compact Rust virtual machine, compiled here to WebAssembly.</p>
+      </article>
+      <article class="how-card">
+        <span class="how-num">02</span>
+        <h3 data-i18n="how2Title">Pixels, touch and keys</h3>
+        <p data-i18n="how2Body">An OffscreenCanvas is the display. Your pointer becomes touch, right-click becomes Back, and the keyboard, scroll wheel and gamepads are passed straight through.</p>
+      </article>
+      <article class="how-card">
+        <span class="how-num">03</span>
+        <h3 data-i18n="how3Title">Private by architecture</h3>
+        <p data-i18n-html="how3Body">There is no server-side emulator. The APK is unpacked by the runtime in this tab and kept in this browser’s storage; the site only serves static packs. Web pages and app networking run through the browser’s own JavaScript.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="licenses">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 128 128"><use href="#logo"/></svg></span>
+        <div>
+          <b>TinyWasmDroid</b>
+          <span data-i18n="footerTagline">Android apps, delivered as a static web page.</span>
+        </div>
+      </div>
+      <div class="footer-files">
+        <a href="LICENSE.txt">Tinydroid license</a>
+        <a href="LICENSE-TinyWasmDroid.txt">TinyWasmDroid license</a>
+        <a href="NOTICE.txt">NOTICE</a>
+        <a href="NOTICE-android.txt">Android notices</a>
+      </div>
+    </div>
+    <p class="footer-credit" data-i18n-html="footerCredit">TinyWasmDroid is an independent web project built on <a href="https://github.com/zhinea/tinydroid" target="_blank" rel="noopener">Tinydroid</a> by zhinea, not owned by the Tinydroid author. Tinydroid is free for personal and other noncommercial use, and for developers who work alone; companies need a paid license from <a href="mailto:fadla@biome.id">fadla@biome.id</a>. The Android framework, fonts and libraries keep their own licenses, listed in the files above. Android is a trademark of Google LLC. This project is not affiliated with or endorsed by Google.</p>
+    <p class="footer-small" data-i18n-html="footerSmall">Source and issues: <a href="https://github.com/soctrungkien/tinywasmsdroid" target="_blank" rel="noopener">github.com/soctrungkien/tinywasmsdroid</a>. Tiny Sketch and Pocket Notes are original demo apps written for this project (MIT, 2027 Hihi). Apps you add stay in your browser. If you deploy this page, serve every file in <code>dist/</code> as-is, including the license texts and OpenJDK source archive.</p>
+  </div>
+</footer>
+
+<dialog class="dialog" id="wipe-dialog" aria-labelledby="wipe-title">
+  <form method="dialog" class="dialog-card">
+    <span class="dialog-mark" aria-hidden="true">!</span>
+    <h2 id="wipe-title" data-i18n="wipeTitle">Erase all browser data?</h2>
+    <p data-i18n="wipeBody">This removes every APK you installed, all app data and the virtual device’s storage from this browser. It cannot be undone.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" id="wipe-cancel" type="submit" value="cancel" data-i18n="wipeCancel">Keep my data</button>
+      <button class="btn btn-danger-solid" id="wipe-confirm" type="button" data-i18n="wipeConfirm">Erase everything</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="gamepad.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# The actions in the workflows are named by their commit, so that nobody can change them behind our back. That also means that repairs do not come by themselves:
+# once a month this opens one pull request with what is new, and the tests say whether it fits.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: next
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ['*'] } }

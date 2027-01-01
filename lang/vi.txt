@@ -1,0 +1,309 @@
+# Vietnamese (Tiếng Việt)
+#
+# Every text stands here in English first, and below it in Vietnamese.
+# What is missing is shown in English. "python3 tests/lang.py" checks this file.
+
+plurals
+1
+
+# ---- Home screen, Settings, Files, Viewer ----
+
+Files
+Tệp
+
+{0} selected
+Đã chọn {0}
+
+Copy
+Sao chép
+
+Move
+Chuyển
+
+Share
+Chia sẻ
+
+Delete
+Xóa
+
+{0} {0|file|files}
+{0} tệp
+
+Cancel
+Hủy
+
+Move here
+Chuyển vào đây
+
+Copy here
+Sao chép vào đây
+
+Still busy with the last task
+Vẫn đang bận với tác vụ trước
+
+Failed: {0}
+Thất bại: {0}
+
+A folder can't be put inside itself
+Không thể đặt một thư mục vào bên trong chính nó
+
+Moved
+Đã chuyển
+
+Copied
+Đã sao chép
+
+Open with
+Mở bằng
+
+Select
+Chọn
+
+Rename
+Đổi tên
+
+Save
+Lưu
+
+That name can't be used
+Không thể dùng tên đó
+
+Details
+Chi tiết
+
+Open folder on the computer
+Mở thư mục trên máy tính
+
+Sort by name
+Sắp xếp theo tên
+
+Newest first
+Mới nhất trước
+
+Largest first
+Lớn nhất trước
+
+New folder
+Thư mục mới
+
+Create
+Tạo
+
+The folder can't be created
+Không thể tạo thư mục
+
+Select all
+Chọn tất cả
+
+Delete {0}?
+Xóa {0}?
+
+Delete {0} {0|file|files}?
+Xóa {0} tệp?
+
+This can't be undone.
+Không thể hoàn tác.
+
+Deleted
+Đã xóa
+
+Location: {0}
+Vị trí: {0}
+
+Storage
+Bộ nhớ
+
+Modified: {0}
+Sửa đổi: {0}
+
+Items: {0}
+Mục: {0}
+
+Size: {0}
+Kích thước: {0}
+
+Type: {0}
+Loại: {0}
+
+Free space: {0}
+Dung lượng trống: {0}
+
+Close
+Đóng
+
+Install {0}?
+Cài đặt {0}?
+
+The app is copied to Tinydroid and appears on the home screen.
+Ứng dụng được sao chép vào Tinydroid và xuất hiện trên màn hình nhà.
+
+Install
+Cài đặt
+
+Installed, see the home screen
+Đã cài, xem trên màn hình nhà
+
+Folders can't be shared
+Không thể chia sẻ thư mục
+
+RAM of the whole system, limit {0} MB
+RAM của toàn hệ thống, giới hạn {0} MB
+
+Tinydroid sends statistics
+Tinydroid gửi thống kê
+
+Once a day Tinydroid reports how well it ran, which apps crashed, and what kind of computer it runs on. This helps us fix problems.
+Mỗi ngày một lần Tinydroid báo cáo hiệu năng, ứng dụng bị lỗi và loại máy tính đang chạy. Điều này giúp chúng tôi sửa lỗi.
+
+What is sent, and how to turn it off
+Dữ liệu được gửi và cách tắt
+
+Settings
+Cài đặt
+
+Frames per second (FPS)
+Số khung hình mỗi giây (FPS)
+
+Only draws when something has changed, in step with the monitor (about 60). Uses the least power.
+Chỉ vẽ khi có thay đổi, theo nhịp màn hình (khoảng 60). Tiết kiệm điện nhất.
+
+Less smooth, easiest on the CPU.
+Ít mượt hơn, nhẹ nhất cho CPU.
+
+Right for most monitors.
+Phù hợp với hầu hết màn hình.
+
+For monitors with 90 Hz or more.
+Cho màn hình 90 Hz trở lên.
+
+For monitors with 120 Hz or more. Uses the most power.
+Cho màn hình 120 Hz trở lên. Tốn nhiều điện nhất.
+
+Dynamic
+Động
+
+This is how movement looks with the choice above. If an app can't keep up with it, the number is divided evenly, such as 120 to 60, so that nothing stutters. Games are not divided: every frame is shown as soon as it is ready, and Unity games that usually stop at 60 go up to 90 or 120, too. If a game runs too fast, choose 60.
+Đây là cảm giác chuyển động với lựa chọn ở trên. Nếu ứng dụng không theo kịp, số khung sẽ được chia đều (ví dụ 120 xuống 60) để không bị giật. Game không bị chia: khung nào sẵn sàng sẽ hiển thị ngay, và game Unity thường bị giới hạn 60 cũng có thể lên 90 hoặc 120. Nếu game chạy quá nhanh, hãy chọn 60.
+
+Game mode
+Chế độ game
+
+Automatic
+Tự động
+
+On
+Bật
+
+Off
+Tắt
+
+Turns on by itself when a game is opened.
+Tự bật khi mở một trò chơi.
+
+For all apps, not only games.
+Áp dụng cho mọi ứng dụng, không chỉ game.
+
+Games use as little RAM as other apps.
+Game dùng ít RAM như ứng dụng thường.
+
+In game mode RAM has no limit, and there are 60 frames per second unless something else is chosen above. All of this ends when the game is closed.
+Trong chế độ game, RAM không bị giới hạn và mặc định 60 FPS nếu không chọn mục ở trên. Mọi thứ kết thúc khi đóng game.
+
+Keys for games
+Phím cho game
+
+What the keys of the keyboard touch in a game, for each app.
+Phím bàn phím tác động tới gì trong game, theo từng ứng dụng.
+
+Processor
+Bộ xử lý
+
+Several cores at once
+Nhiều lõi cùng lúc
+
+Apps that have a lot to compute use up to four cores and are done sooner. Turn this off if an app has problems with it. Applies from the next app you open.
+Ứng dụng cần nhiều tính toán dùng tới bốn lõi và hoàn thành nhanh hơn. Tắt nếu ứng dụng gặp sự cố. Áp dụng từ ứng dụng mở tiếp theo.
+
+Game graphics (OpenGL)
+Đồ hoạ game (OpenGL)
+
+Graphics card
+Card đồ hoạ
+
+The graphics card for games, the processor for other apps.
+Dùng card đồ hoạ cho game, bộ xử lý cho ứng dụng khác.
+
+For all apps. The driver alone can use hundreds of MB of RAM.
+Cho mọi ứng dụng. Riêng trình điều khiển có thể dùng hàng trăm MB RAM.
+
+Straight to the window
+Trực tiếp ra cửa sổ
+
+What the graphics card draws is shown without being copied first, which is faster. Turn this off if a game stays blank or flickers.
+Nội dung card đồ hoạ vẽ được hiển thị trực tiếp không cần sao chép, nhanh hơn. Tắt nếu game bị trắng hoặc nhấp nháy.
+
+Applies from the next app you open.
+Áp dụng từ ứng dụng mở tiếp theo.
+
+Web pages
+Trang Web
+
+Hidden ones, too
+Cả trang ẩn
+
+Chrome or Chromium of this computer runs without a window, and only while a web page can be seen in an app.
+Chrome hoặc Chromium trên máy này chạy không cửa sổ, và chỉ khi có trang Web hiển thị trong ứng dụng.
+
+Also for apps that load pages in the background. Uses more RAM.
+Cả với ứng dụng tải trang trong nền. Tốn nhiều RAM hơn.
+
+Apps only get a button that opens the page in the computer's browser.
+Ứng dụng chỉ nhận được nút mở trang trong trình duyệt của máy tính.
+
+The number in the status bar does not include the RAM of this browser. It is shown separately, such as 38 MB + web 140 MB.
+Số trong thanh trạng thái không tính RAM của trình duyệt Web; nó được hiện riêng, ví dụ 38 MB + web 140 MB.
+
+Device
+Thiết bị
+
+Language and time
+Ngôn ngữ và thời gian
+
+Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
+Ngôn ngữ, khu vực, múi giờ và đồng hồ. Trước khi bạn chọn, chúng giống như trên máy tính này.
+
+Status bar
+Thanh trạng thái
+
+Show FPS
+Hiện FPS
+
+How many frames were really shown in the last second.
+Số khung hình thực sự hiển thị trong giây vừa qua.
+
+Statistics
+Thống kê
+
+Send statistics
+Gửi thống kê
+
+Once a day: how well Tinydroid ran, which apps crashed, and what kind of computer it runs on.
+Mỗi ngày một lần: hiệu năng của Tinydroid, ứng dụng bị lỗi và loại máy tính đang chạy.
+
+Cache in RAM
+Đệm trong RAM
+
+Temporary videos and pictures of apps are not written to the SSD. Applies from the next app you open.
+Ảnh và video tạm của ứng dụng không ghi ra SSD. Áp dụng từ ứng dụng mở tiếp theo.
+
+Since Tinydroid was opened: {0} written to the SSD, {1} kept in RAM.
+Từ khi mở Tinydroid: {0} ghi ra SSD, {1} giữ trong RAM.
+
+This picture is too large or can't be read
+Ảnh này quá lớn hoặc không đọc được
+
+(Only the beginning is shown. The whole file has {0}.)
+(Chỉ phần đầu được hiển thị. Toàn bộ tệp có {0}.)
+
+The file can't be read.
+Không đọc được tệp.

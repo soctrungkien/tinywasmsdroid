@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tiny Sketch</string>
+    <string name="title">Tiny Sketch</string>
+    <string name="subtitle">Draw with your finger or mouse</string>
+    <string name="brush">Brush</string>
+    <string name="undo">Undo</string>
+    <string name="clear">Clear</string>
+    <string name="charcoal">Charcoal</string>
+    <string name="coral">Coral</string>
+    <string name="amber">Amber</string>
+    <string name="emerald">Emerald</string>
+    <string name="sky">Sky</string>
+    <string name="indigo">Indigo</string>
+    <string name="violet">Violet</string>
+    <string name="pink">Pink</string>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#F59E0B</item>
+        <item name="android:colorPrimaryDark">#101827</item>
+        <item name="android:colorAccent">#F59E0B</item>
+        <item name="android:windowBackground">#FFFDF8</item>
+        <item name="android:statusBarColor">#101827</item>
+        <item name="android:navigationBarColor">#101827</item>
+    </style>
+</resources>

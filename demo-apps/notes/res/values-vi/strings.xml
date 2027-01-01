@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ghi chú bỏ túi</string>
+    <string name="title">Ghi chú bỏ túi</string>
+    <string name="subtitle">Lưu trong bộ nhớ trình duyệt này</string>
+    <string name="clear">Xóa</string>
+    <string name="save_note">Lưu ghi chú</string>
+    <string name="hint">Viết ghi chú…</string>
+    <string name="new_note">Ghi chú mới</string>
+    <string name="saved">Đã lưu %1$s · %2$d ký tự</string>
+    <string name="note_saved">Đã lưu ghi chú</string>
+    <string name="save_failed">Không lưu được ghi chú</string>
+    <string name="could_not_save">Không lưu được</string>
+</resources>

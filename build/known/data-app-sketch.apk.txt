@@ -1,0 +1,6 @@
+3 16871
+dev.tinywasmdroid.sketch
+Tiny Sketch
+dev.tinywasmdroid.sketch.SketchActivity
+1.0
+1 30 2130771968 2130903040 0 vi-VN,en-US

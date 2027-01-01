@@ -1,0 +1,1 @@
+<sync-adapter xmlns:android="http://schemas.android.com/apk/res/android" android:contentAuthority="id.tinydroid.suite.content" android:accountType="id.tinydroid.suite.accounts" android:supportsUploading="true" android:userVisible="false" />

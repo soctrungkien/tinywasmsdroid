@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vẽ nhỏ</string>
+    <string name="title">Vẽ nhỏ</string>
+    <string name="subtitle">Vẽ bằng ngón tay hoặc chuột</string>
+    <string name="brush">Cọ</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="clear">Xóa</string>
+    <string name="charcoal">Than</string>
+    <string name="coral">San hô</string>
+    <string name="amber">Hổ phách</string>
+    <string name="emerald">Ngọc lục bảo</string>
+    <string name="sky">Bầu trời</string>
+    <string name="indigo">Chàm</string>
+    <string name="violet">Tím</string>
+    <string name="pink">Hồng</string>
+</resources>

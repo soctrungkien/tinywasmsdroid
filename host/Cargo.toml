@@ -1,0 +1,22 @@
+[package]
+name = "tinydroid"
+version = "0.11.5"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[features]
+default = ["trace"]
+trace = ["tinydroid-core/trace", "github"]
+# a device starts on the virtual computers of GitHub, too, where the tests run (src/real.rs). No package is built with it
+github = []
+lazy = ["tinydroid-core/lazy"]
+
+[dependencies]
+tinydroid-core = { path = "../core", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# win/heap.rs looks into its blocks, so this has to be the very version that was checked
+[target.'cfg(windows)'.dependencies]
+dlmalloc = "=0.2.13"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pocket Notes</string>
+    <string name="title">Pocket Notes</string>
+    <string name="subtitle">Saved in this browser\'s storage</string>
+    <string name="clear">Clear</string>
+    <string name="save_note">Save note</string>
+    <string name="new_note">New note</string>
+    <string name="hint">Start writing…</string>
+    <string name="saved">Saved %1$s · %2$d characters</string>
+    <string name="note_saved">Note saved</string>
+    <string name="save_failed">Could not save the note</string>
+    <string name="could_not_save">Could not save</string>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#2563EB</item>
+        <item name="android:colorPrimaryDark">#101827</item>
+        <item name="android:colorAccent">#2563EB</item>
+        <item name="android:windowBackground">#F1F5F9</item>
+        <item name="android:statusBarColor">#101827</item>
+        <item name="android:navigationBarColor">#101827</item>
+    </style>
+</resources>

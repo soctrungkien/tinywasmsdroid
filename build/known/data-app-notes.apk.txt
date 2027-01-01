@@ -1,0 +1,6 @@
+3 16871
+dev.tinywasmdroid.notes
+Pocket Notes
+dev.tinywasmdroid.notes.NotesActivity
+1.0
+1 30 2130771968 2130903040 0 vi-VN,en-US

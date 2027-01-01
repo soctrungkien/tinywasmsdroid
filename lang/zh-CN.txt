@@ -1,0 +1,1148 @@
+# Simplified Chinese (China)
+#
+# Every text stands here in English first, and below it in this language.
+#
+# For another language, copy this file and name the copy after the language: de.txt, or pt-BR.txt for one country. Then write your words into the second line
+# of every pair. The first line stays as it is, because the program finds a text by it. What is missing here is shown in English.
+# "python3 tests/lang.py" tells what is missing, and what is not needed any more.
+#
+# {0} and {1} are places for a name or a number. They may stand in any order. {0|file|files} is the word that goes with the number {0}: the first one with 1,
+# the last one with all others. A language that has only one word for it just writes that. One that has more than two adds a pair with a rule, such as
+#   plurals
+#   *1 -*11 | *2 *3 *4 -*12 -*13 -*14
+# for Russian, and three words: {0|файл|файла|файлов}. *1 is every number that ends with 1, and 1 is only that one; - takes numbers out again.
+#
+# Lines that begin with # are notes like this one. Texts that Android has, too, are the ones that it has there (Android Open Source Project, see NOTICE).
+
+# ---- Used in many places ----
+
+Cancel
+取消
+
+OK
+确定
+
+Done
+完成
+
+Close
+关闭
+
+Open
+打开
+
+Allow
+允许
+
+Don't allow
+不允许
+
+Install
+安装
+
+Installing
+正在安装
+
+Uninstall
+卸载
+
+Delete
+删除
+
+This can't be undone.
+此操作无法撤销。
+
+Share
+分享
+
+Open with
+打开方式
+
+Open APK
+打开 APK
+
+Settings
+设置
+
+# (the app that shows files)
+Files
+文件
+
+{0} {0|file|files}
+{0} 个文件
+
+The file can't be read.
+无法读取文件。
+
+# (how full the storage is, and the name of the topmost folder)
+Storage
+存储空间
+
+The storage may be full.
+存储空间可能已满。
+
+# ---- Home screen ----
+
+Apps
+应用
+
+RAM of the whole system, limit {0} MB
+系统内存用量，上限 {0} MB
+
+Clear data
+清除数据
+
+Cleared the data of {0}
+已清除“{0}”的数据
+
+This APK can't be read
+无法读取此 APK
+
+# ---- Settings ----
+
+Automatic
+自动
+
+On
+开启
+
+Off
+关闭
+
+Applies from the next app you open.
+从下次打开应用时起生效。
+
+Frames per second (FPS)
+帧率 (FPS)
+
+Dynamic
+动态
+
+Only draws when something has changed, in step with the monitor (about 60). Uses the least power.
+仅在画面有变化时绘制，帧率与显示器刷新率同步（约 60 帧/秒）。最省电。
+
+Less smooth, easiest on the CPU.
+流畅度较低，CPU 负担最小。
+
+Right for most monitors.
+适合大多数显示器。
+
+For monitors with 90 Hz or more.
+适合刷新率为 90 Hz 或更高的显示器。
+
+For monitors with 120 Hz or more. Uses the most power.
+适合刷新率为 120 Hz 或更高的显示器。最耗电。
+
+This is how movement looks with the choice above. If an app can't keep up with it, the number is divided evenly, such as 120 to 60, so that nothing stutters. Games are not divided: every frame is shown as soon as it is ready, and Unity games that usually stop at 60 go up to 90 or 120, too. If a game runs too fast, choose 60.
+这里展示的是按上述设置播放的动画效果。如果应用跟不上，系统会将帧率降至原来的几分之一（如从 120 降至 60），以免画面卡顿。游戏不受此限制，每帧绘制完成后就会立即显示。通常限制在 60 帧/秒的 Unity 游戏也能达到 90 或 120 帧/秒。如果游戏速度过快，请选择 60。
+
+Game mode
+游戏模式
+
+Turns on by itself when a game is opened.
+打开游戏时自动开启。
+
+For all apps, not only games.
+对所有应用生效，包括非游戏应用。
+
+Games use as little RAM as other apps.
+游戏也会像其他应用一样节省内存。
+
+In game mode RAM has no limit, and there are 60 frames per second unless something else is chosen above. All of this ends when the game is closed.
+游戏模式下，内存用量不受限制。除非在上方另选帧率，否则默认为每秒 60 帧。关闭游戏后，这些设置随即失效。
+
+# (of the computer)
+Processor
+处理器
+
+Several cores at once
+同时使用多个核心
+
+Apps that have a lot to compute use up to four cores and are done sooner. Turn this off if an app has problems with it. Applies from the next app you open.
+计算量大的应用最多可同时使用 4 个核心，加快处理速度。如果应用因此出现问题，请关闭此选项。从下次打开应用时起生效。
+
+Game graphics (OpenGL)
+游戏画面 (OpenGL)
+
+Graphics card
+显卡
+
+The graphics card for games, the processor for other apps.
+游戏使用显卡，其他应用使用处理器。
+
+For all apps. The driver alone can use hundreds of MB of RAM.
+所有应用都使用显卡。仅驱动程序就可能占用数百 MB 内存。
+
+Uses the least RAM. Choose this if a game looks wrong.
+最省内存。如果游戏画面异常，请选择此项。
+
+Straight to the window
+直接在窗口中显示
+
+What the graphics card draws is shown without being copied first, which is faster. Turn this off if a game stays blank or flickers.
+直接显示显卡绘制的画面，省去复制步骤，速度更快。如果游戏画面一直空白或闪烁，请关闭此选项。
+
+Web pages
+网页
+
+Chrome or Chromium of this computer runs without a window, and only while a web page can be seen in an app.
+仅当应用中有可见网页时，才在后台运行此电脑上的 Chrome 或 Chromium，不显示浏览器窗口。
+
+Hidden ones, too
+包括隐藏的网页
+
+Also for apps that load pages in the background. Uses more RAM.
+也适用于在后台加载网页的应用。会占用更多内存。
+
+Apps only get a button that opens the page in the computer's browser.
+应用中只会显示一个按钮，点按即可在电脑浏览器中打开网页。
+
+The number in the status bar does not include the RAM of this browser. It is shown separately, such as 38 MB + web 140 MB.
+状态栏中的内存用量不含此浏览器占用的内存。浏览器的用量会单独显示，例如 38 MB + web 140 MB。
+
+Device
+设备
+
+Language and time
+语言和时间
+
+Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
+语言、地区、时区和时间格式默认与电脑一致。
+
+Status bar
+状态栏
+
+Show FPS
+显示帧率
+
+How many frames were really shown in the last second.
+过去一秒内实际显示的帧数。
+
+Statistics
+统计信息
+
+Send statistics
+发送统计信息
+
+Once a day: how well Tinydroid ran, which apps crashed, and what kind of computer it runs on.
+每天发送一次统计报告，内容包括 Tinydroid 的运行情况、哪些应用发生了崩溃，以及从此电脑收集的操作系统和硬件信息。
+
+Tinydroid sends statistics
+Tinydroid 会发送统计信息
+
+Once a day Tinydroid reports how well it ran, which apps crashed, and what kind of computer it runs on. This helps us fix problems.
+Tinydroid 每天发送一次报告，内容包括自身的运行情况、哪些应用崩溃了，以及从此电脑收集的操作系统和硬件信息。这有助于我们修复问题。
+
+What is sent, and how to turn it off
+发送哪些内容，以及如何关闭
+
+Cache in RAM
+使用内存缓存
+
+Temporary videos and pictures of apps are not written to the SSD. Applies from the next app you open.
+应用的临时视频和图片不会写入固态硬盘。从下次打开应用时起生效。
+
+Since Tinydroid was opened: {0} written to the SSD, {1} kept in RAM.
+自 Tinydroid 启动以来，已向固态硬盘写入 {0}，另有 {1} 保留在内存中。
+
+# ---- Settings: language and time ----
+
+Language and region
+语言和地区
+
+Same as the computer
+与电脑一致
+
+Same as the computer: {0}
+与电脑一致：{0}
+
+Choose a language
+选择语言
+
+Search languages
+搜索语言
+
+Time zone
+时区
+
+Search cities
+搜索城市
+
+24-hour format
+使用 24 小时制
+
+# ---- Files, and choosing one for an app ----
+
+Menu
+菜单
+
+Downloads
+下载
+
+Pictures
+图片
+
+Camera
+相机
+
+Videos
+视频
+
+Music
+音乐
+
+Documents
+文档
+
+# (the folder that the device has in common with the computer it runs on)
+Computer
+电脑
+
+No files here yet
+这里还没有文件
+
+This folder can't be read
+无法读取此文件夹
+
+# (a time)
+today {0}
+今天 {0}
+
+{0} selected
+已选择 {0} 项
+
+Select
+选择
+
+Select all
+全选
+
+Sort by name
+按名称排序
+
+Newest first
+最新的在前
+
+Largest first
+最大的在前
+
+New folder
+新建文件夹
+
+Folder name
+文件夹名称
+
+Create
+创建
+
+The folder can't be created
+无法创建文件夹
+
+Rename
+重命名
+
+That name can't be used
+无法使用此名称
+
+Copy
+复制
+
+Copy here
+复制到这里
+
+Copied
+已复制
+
+Move
+移动
+
+Move here
+移动到这里
+
+Moved
+已移动
+
+A folder can't be put inside itself
+不能将文件夹放到其自身内部
+
+Delete {0}?
+要删除“{0}”吗？
+
+Delete {0} {0|file|files}?
+要删除 {0} 个文件吗？
+
+Deleted
+已删除
+
+Still busy with the last task
+上一项任务仍在进行中
+
+Failed: {0}
+失败：{0}
+
+Folders can't be shared
+无法分享文件夹
+
+Open folder on the computer
+在电脑上打开文件夹
+
+Details
+详细信息
+
+Location: {0}
+位置：{0}
+
+Modified: {0}
+修改时间：{0}
+
+# (how many things are in a folder)
+Items: {0}
+项目数：{0}
+
+Size: {0}
+大小：{0}
+
+Type: {0}
+类型：{0}
+
+Free space: {0}
+可用空间：{0}
+
+This picture is too large or can't be read
+图片过大或无法读取
+
+(Only the beginning is shown. The whole file has {0}.)
+（仅显示开头部分。文件总大小为 {0}。）
+
+Choose a file
+选择文件
+
+Choose a folder
+选择文件夹
+
+Choose a picture
+选择图片
+
+Choose a video
+选择视频
+
+Choose audio
+选择音频
+
+# (how many have been marked)
+Choose {0}
+选择 {0} 项
+
+No more than {0}
+最多可选择 {0} 项
+
+Use this folder
+使用此文件夹
+
+Save to
+保存到
+
+Save
+保存
+
+File name
+文件名
+
+Enter a name first
+请先输入名称
+
+Replace the file?
+要替换文件吗？
+
+{0} is already in this folder.
+此文件夹中已有“{0}”。
+
+Replace
+替换
+
+Keep both
+两者都保留
+
+Can't write to this folder
+无法写入此文件夹
+
+Internal shared storage
+内部共享存储空间
+
+# ---- Installing apps ----
+
+Version {0}, {1}
+版本 {0}，{1}
+
+Install {0}?
+要安装“{0}”吗？
+
+The app is copied to Tinydroid and appears on the home screen.
+此应用将复制到 Tinydroid 并显示在主屏幕上。
+
+Installed, see the home screen
+安装完成，可在主屏幕上查看
+
+Install this app?
+要安装此应用吗？
+
+Update this app? Its data stays.
+要更新此应用吗？应用数据将会保留。
+
+Update
+更新
+
+Uninstall this app and delete its data?
+要卸载此应用并删除其数据吗？
+
+Reading the file
+正在读取文件
+
+Installing {0}: {1}%
+正在安装“{0}”：{1}%
+
+Installing game data: {0}%
+正在安装游戏数据：{0}%
+
+Installed
+已安装
+
+This app can't be installed
+无法安装此应用
+
+# (a reason follows, one of those below)
+Not installed. {0}
+安装失败。{0}
+
+The file is damaged, or it is not an APK.
+文件已损坏或不是 APK 文件。
+
+This app only has code for other processors, not for arm64-v8a.
+此应用仅包含适用于其他处理器的代码，不支持 arm64-v8a。
+
+Its signature doesn't match the {0} that is already installed.
+此应用的签名与已安装的“{0}”不一致。
+
+Uninstall the old one first if you still want to install this one.
+如仍要安装此版本，请先卸载旧版本。
+
+The file is incomplete, or it is not an app package.
+文件不完整或不是应用安装包。
+
+The list of its contents is damaged.
+安装包的文件列表已损坏。
+
+The package ends too early.
+安装包末尾的数据缺失。
+
+The package is incomplete or damaged.
+安装包不完整或已损坏。
+
+{0} can't be read from the package.
+无法从安装包中读取“{0}”。
+
+{0} is damaged.
+“{0}”已损坏。
+
+There is no app in it.
+其中没有应用。
+
+This is only a part of the app. Use the whole package (.xapk, .apks, .apkm).
+这只是应用的一部分。请使用完整的安装包（.xapk、.apks、.apkm）。
+
+There isn't enough storage space: {0} needed, {1} free.
+存储空间不足。需要 {0}，可用空间为 {1}。
+
+{0} is no longer in the storage folder. Install the app again.
+存储文件夹中已找不到“{0}”。请重新安装应用。
+
+{0} can't be opened because the file is damaged. Install the app again.
+文件已损坏，无法打开“{0}”。请重新安装应用。
+
+There is no Play Store here
+这里没有 Google Play 商店
+
+This app is on Google Play, and Tinydroid has no Google Play. If it is open source, F-Droid may have it, too.
+此应用可在 Google Play 上获取，但 Tinydroid 不提供 Google Play。如果是开源应用，也可以试试在 F-Droid 上查找。
+
+This page is on Google Play, and Tinydroid has no Google Play.
+此网页位于 Google Play，但 Tinydroid 不提供 Google Play。
+
+# (another app)
+Search in {0}
+在 {0} 中搜索
+
+Search on the F-Droid site
+在 F-Droid 网站上搜索
+
+Open in the computer's browser
+在电脑浏览器中打开
+
+# ---- What an app may do ----
+
+Contacts
+通讯录
+
+Calendar
+日历
+
+SMS
+短信
+
+Call logs
+通话记录
+
+Allow {0} to access your contacts?
+要允许“{0}”访问你的通讯录吗？
+
+Allow {0} to access your calendar?
+要允许“{0}”访问你的日历吗？
+
+Allow {0} to send and view SMS messages?
+要允许“{0}”发送和查看短信吗？
+
+Allow {0} to access your phone call logs?
+要允许“{0}”访问你的通话记录吗？
+
+Allow {0} to see which apps are used and when?
+要允许“{0}”查看你使用过哪些应用，以及何时使用这些应用吗？
+
+Allow {0} to display over other apps?
+要允许“{0}”显示在其他应用的上层吗？
+
+Allow {0} to change the settings of this device?
+要允许“{0}”修改此设备的设置吗？
+
+Allow {0} to install other apps?
+要允许“{0}”安装其他应用吗？
+
+Let {0} always run in the background?
+要允许“{0}”始终在后台运行吗？
+
+Always run in the background
+始终在后台运行
+
+Set {0} as your default SMS app?
+要将“{0}”设为默认短信应用吗？
+
+Set {0} as your default phone app?
+要将“{0}”设为默认电话应用吗？
+
+This app will be able to use SMS, contacts and call logs on this device.
+此应用将能使用此设备上的短信、通讯录和通话记录。
+
+Current default: {0}
+当前默认应用：{0}
+
+Set as default
+设为默认应用
+
+Allow {0} to modify this item?
+要允许“{0}”修改此项吗？
+
+Allow {0} to modify {1} {1|item|items}?
+要允许“{0}”修改 {1} 项内容吗？
+
+Allow {0} to move this item to trash?
+要允许“{0}”将此项移至回收站吗？
+
+Allow {0} to move {1} {1|item|items} to trash?
+要允许“{0}”将 {1} 项内容移至回收站吗？
+
+Items in the trash are deleted after 30 days.
+回收站中的内容将在 30 天后删除。
+
+Allow {0} to move this item out of trash?
+要允许“{0}”从回收站恢复此项吗？
+
+Allow {0} to move {1} {1|item|items} out of trash?
+要允许“{0}”从回收站恢复 {1} 项内容吗？
+
+Allow {0} to delete this item?
+要允许“{0}”删除此项吗？
+
+Allow {0} to delete {1} {1|item|items}?
+要允许“{0}”删除 {1} 项内容吗？
+
+Connection request
+连接请求
+
+{0} wants to set up a VPN connection that allows it to monitor network traffic. Only accept if you trust the source.
+“{0}”请求建立 VPN 连接。建立连接后，该应用将能够监控网络流量。只有在信任该来源时才应接受此请求。
+
+Can't record the screen
+无法录制屏幕
+
+{0} wants to record or share the screen. This device can't do that yet.
+“{0}”想要录制或共享屏幕。此设备暂不支持此功能。
+
+# ---- What an app asks for ----
+
+Add account
+添加账号
+
+# (what kind of account)
+Add account: {0}
+添加账号：{0}
+
+Choose an account for {0}
+为“{0}”选择账号
+
+No accounts
+没有账号
+
+{0} wants to use an account of this device, but there is none that fits.
+“{0}”想要使用此设备上的账号，但没有符合要求的账号。
+
+No certificates
+没有证书
+
+{0} asks for a certificate to sign in, but there is none on this device.
+“{0}”需要使用证书登录，但此设备上没有证书。
+
+Certificates can't be installed on this device.
+此设备无法安装证书。
+
+Choose a contact
+选择联系人
+
+There are no contacts on this device yet.
+此设备上还没有联系人。
+
+# (a list of sounds to choose from)
+Sounds
+声音
+
+Default sound
+默认提示音
+
+# (no sound at all)
+Silent
+静音
+
+Ringtone
+铃声
+
+Notification sound
+通知提示音
+
+Alarm sound
+闹钟铃声
+
+This picture can't be opened
+无法打开此图片
+
+The picture can't be saved
+无法保存图片
+
+# ---- Sharing, printing, downloads ----
+
+Install the app
+安装应用
+
+It opens right after that
+安装后立即打开
+
+Save to Files
+保存到“文件”
+
+In the Downloads folder
+位于“下载”文件夹中
+
+Copy text
+复制文本
+
+Text copied
+已复制文本
+
+Saved to Downloads: {0}
+已保存到“下载”：{0}
+
+{0} {0|file|files} saved to Downloads
+已将 {0} 个文件保存到“下载”
+
+Print {0}
+打印“{0}”
+
+# (how the paper lies)
+Landscape
+横向
+
+Save as PDF
+另存为 PDF
+
+This can't be printed
+无法打印此内容
+
+Downloaded: {0}
+已下载：{0}
+
+Couldn't download {0}
+无法下载“{0}”
+
+# ---- Short messages ----
+
+# (a button that takes all notifications away)
+Clear all
+全部清除
+
+# (a button beside an answer to a notification)
+Send
+发送
+
+Volume {0}%
+音量 {0}%
+
+# (a name in the list of apps that can open a page)
+Browser on the computer
+电脑浏览器
+
+No apps can perform this action.
+没有应用可执行此操作。
+
+{0} has no screen to open
+“{0}”没有可打开的界面
+
+Tinydroid has no settings page for this
+Tinydroid 没有对应的设置页面
+
+This device can't make phone calls
+此设备无法拨打电话
+
+This device has no camera
+此设备没有摄像头
+
+There is no SMS app yet
+尚未安装短信应用
+
+There is no email app yet
+尚未安装电子邮件应用
+
+There is no clock app yet
+尚未安装时钟应用
+
+There is no calendar app yet
+尚未安装日历应用
+
+This app only works in portrait
+此应用仅支持竖屏
+
+This app only works in landscape
+此应用仅支持横屏
+
+Web pages are turned off in the settings
+已在设置中关闭网页功能
+
+Web pages can't be shown here
+此处无法显示网页
+
+This computer has no Chrome or Chromium
+此电脑未安装 Chrome 或 Chromium
+
+Full screen. F11 brings the window back, Esc is still the back button. The other buttons appear when the mouse touches the bottom edge.
+已进入全屏模式。按 F11 可恢复窗口模式，Esc 仍用作 Android 返回键。将鼠标移至屏幕底部边缘即可显示其他按钮。
+
+The next time you open this game, its picture will be sharper.
+下次打开此游戏时，画面会更清晰。
+
+The next time you open this game, its picture will be as sharp as the monitor. F11 brings the window back.
+下次打开此游戏时，画面将以显示器的原生分辨率显示。按 F11 可恢复窗口模式。
+
+The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly.
+显卡性能不足。为使游戏运行流畅，下次打开此游戏时会略微降低画面清晰度。
+
+The graphics card isn't used this time, because Tinydroid stopped unexpectedly last time.
+由于 Tinydroid 上次意外停止运行，本次不使用显卡。
+
+# ---- When an app has stopped ----
+
+# (an app, and why)
+{0} has stopped: {1}.
+{0} 已停止运行：{1}。
+
+{0} can't run here: it is protected by Google Play, and that protection does not work in Tinydroid.
+{0} 无法在此运行：它受 Google Play 保护，而该保护机制在 Tinydroid 中无法工作。
+
+# (such a why)
+it closed itself (code {0})
+应用自行退出（代码 {0}）
+
+# (an app that has stopped)
+The home screen
+主屏幕
+
+{0} didn't respond and was opened again.
+{0} 无响应，已重新打开。
+
+The app stopped while opening (code {0}).
+应用在启动时停止运行（代码 {0}）。
+
+The app stopped because of an error.
+应用因出错而停止运行。
+
+The app stopped because of an error and was opened again.
+应用因出错而停止运行，已重新打开。
+
+The app got stuck.
+应用已卡住。
+
+The app got stuck and was opened again.
+应用已卡住，已重新打开。
+
+The details are in the storage folder, in the file tinydroid.log.
+详情请查看存储文件夹中的 tinydroid.log 文件。
+
+# ---- The window on Windows, and the page of --serve ----
+
+Back
+返回
+
+Home
+主屏幕
+
+Network on
+网络已开启
+
+Network off
+网络已关闭
+
+Dynamic FPS
+动态帧率
+
+# (a button that leaves the full screen)
+Window
+窗口
+
+Full screen
+全屏
+
+Exit full screen
+退出全屏
+
+Dynamic (follows the monitor, as needed)
+动态（按需与显示器刷新率同步）
+
+Game mode: automatic
+游戏模式：自动
+
+Game mode: on
+游戏模式：开启
+
+Game mode: off
+游戏模式：关闭
+
+Rotate screen
+旋转屏幕
+
+# (in the title of the window)
+game mode
+游戏模式
+
+Tinydroid, opening...
+正在启动 Tinydroid…
+
+An app wants to open this page in the browser:
+有应用想在浏览器中打开以下网页：
+
+Android apps
+Android 应用
+
+All files
+所有文件
+
+Too many files at once. Drag in a few at a time, or the folder they are in.
+一次拖入的文件过多。请分批拖入，每次几个，或直接拖入所在文件夹。
+
+The file can't be opened.
+无法打开文件。
+
+Copied to Downloads: {0}
+已复制到“下载”：{0}
+
+{0} {0|file|files} copied to Downloads
+已将 {0} 个文件复制到“下载”
+
+{0} can't be copied: {1}
+无法复制“{0}”：{1}
+
+The file can't be copied
+无法复制文件
+
+# (a folder)
+The file can't be copied to {0}
+无法将文件复制到“{0}”
+
+# (a button that brings the keyboard)
+Keyboard
+键盘
+
+Rotate
+旋转
+
+Frames per second
+帧率
+
+Connecting
+正在连接
+
+Disconnected, trying again
+连接已断开，正在重试
+
+Copying {0}
+正在复制“{0}”
+
+{0} MB RAM, {1} MB of it can't be released
+已用内存 {0} MB，其中 {1} MB 无法释放
+
+browser for web pages: {0} MB
+网页浏览器：{0} MB
+
+Put the .apk file into {0}/data/app
+请将 .apk 文件放入 {0}/data/app
+
+# ---- Starting ----
+
+Tinydroid is already running on this computer. A computer can only run one.
+Tinydroid 已在此电脑上运行。每台电脑只能同时运行一个 Tinydroid。
+
+Tinydroid is already running on this computer, as administrator. A computer can only run one.
+Tinydroid 已在此电脑上以管理员身份运行。每台电脑只能同时运行一个 Tinydroid。
+
+Tinydroid is already running on this computer: without a window, for another user or in a sandbox. A computer can only run one.
+Tinydroid 已在此电脑上运行，可能未显示窗口、由其他用户启动或在沙盒中运行。每台电脑只能同时运行一个 Tinydroid。
+
+Tinydroid can't make sure that it is the only one on this computer: {0}
+Tinydroid 无法确认此电脑上是否还有其他 Tinydroid 在运行：{0}
+
+Tinydroid doesn't run in a virtual machine, an emulator or a container. Start it on the computer itself. ({0})
+Tinydroid 不能在虚拟机、模拟器或容器中运行。请直接在电脑上启动它。({0})
+
+Close that one first, then check again.
+请先关闭已运行的 Tinydroid，然后重新检查。
+
+The Tinydroid that is open can't take files right now. Try again later.
+正在运行的 Tinydroid 暂时无法接收文件。请稍后重试。
+
+The Tinydroid that was opened before is stuck.
+之前打开的 Tinydroid 已卡住。
+
+End it and start again?
+要结束进程并重新启动吗？
+
+The other Tinydroid doesn't close. End it in the Task Manager, then try again.
+无法关闭另一个 Tinydroid。请在任务管理器中结束其进程，然后重试。
+
+# (a version)
+Tinydroid {0} is still open.
+Tinydroid {0} 仍在运行。
+
+Another version of Tinydroid is still open.
+另一个版本的 Tinydroid 仍在运行。
+
+Close it and open Tinydroid {0}?
+要关闭该版本并打开 Tinydroid {0} 吗？
+
+The self-check needs two small test apps. Get {0} from the page where you got Tinydroid, unpack it into the folder of the program and try again.
+自检需要两个小型测试应用。请从下载 Tinydroid 的页面获取 {0}，将其解压到程序所在文件夹，然后重试。
+
+Tinydroid can't start.
+Tinydroid 无法启动。
+
+There is no file {0}.
+找不到文件“{0}”。
+
+The folder "image" is missing. It belongs next to {0}.
+缺少“image”文件夹。该文件夹应与 {0} 位于同一目录下。
+
+Extract the whole ZIP file to a folder first, then start {0} from there.
+请先将整个 ZIP 文件解压到一个文件夹，然后从中启动 {0}。
+
+The folder "image" is from another version of Tinydroid and can't be adapted:
+“image”文件夹来自其他版本的 Tinydroid，无法适配当前版本：
+
+Extract the ZIP of this version into a new, empty folder, and move only the folder "storage" there.
+请将当前版本的 ZIP 文件解压到一个新的空文件夹，然后仅将“storage”文件夹移入其中。
+
+Tinydroid can't start itself again: {0}
+Tinydroid 无法自行重启：{0}
+
+Tinydroid stopped because of an error.
+Tinydroid 因出错而停止运行。
+
+Tinydroid got stuck while starting.
+Tinydroid 在启动时卡住了。
+
+Close Tinydroid?
+要关闭 Tinydroid 吗？
+
+This app isn't responding.
+此应用无响应。
+
+Open it again? If not, Tinydroid keeps waiting.
+要重新打开吗？否则，Tinydroid 将继续等待。
+
+This app got stuck while opening.
+此应用在启动时卡住了。
+
+Go back to the home screen?
+要返回主屏幕吗？
+
+Keys for games
+游戏按键
+
+What the keys of the keyboard touch in a game, for each app.
+为每个应用设置键盘按键在游戏中触摸的位置。
+
+In a game that is made for fingers, a key can touch a place, swipe, move a stick or be another key. Ctrl+Shift+F9 in the game shows what the keys do there, and lets you change it.
+在为触屏设计的游戏中，按键可以点按某个位置、滑动、控制摇杆，或充当另一个按键。在游戏中按 Ctrl+Shift+F9，即可查看并更改各按键的作用。
+
+Set up keys for another app
+为其他应用设置按键
+
+{0} {0|key|keys}
+{0} 个按键
+
+Edit
+编辑
+
+Copy to another app
+复制到其他应用
+
+Delete the keys of {0}?
+要删除“{0}”的按键设置吗？
+
+{0} has keys already. Replace them?
+“{0}”已有按键设置。要替换吗？
+
+Open a game first, then press Ctrl+Shift+F9.
+请先打开游戏，再按 Ctrl+Shift+F9。
+
+Press a key or a gamepad button.
+请按一个键或手柄按钮。
+
+Press a key or a gamepad button, or click a circle to delete it.
+请按一个键或手柄按钮，或点击圆圈将其删除。
+
+{0}: click the place that it touches, or drag for a swipe.
+{0}：点击要触摸的位置，或拖动来设置滑动。
+
+Stick
+摇杆
+
+{0}: click the center of the stick, or drag from there to its edge. For other keys, press the ones for up, left, down and right.
+{0}：点击摇杆中心，或从中心拖动到边缘。如需使用其他按键，请依次按下代表上、左、下、右的按键。
+
+Another key
+其他按键
+
+Press the key that is to be another one.
+请按下你实际要用的键。
+
+{0}: press the key that the app gets instead.
+{0}：请按下要发送给应用的键。
+
+{0} is used already. Replace it?
+{0} 已被占用。要替换吗？
+
+Space
+空格
