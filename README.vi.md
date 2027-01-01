@@ -1,6 +1,6 @@
 # TinyWasmDroid
 
-**Ứng dụng Android, ngay trong tab này.** · [English (chính)](README.md) · [GitHub](https://github.com/soctrungkien/tinywasmsdroid)
+**Ứng dụng Android, ngay trong tab này.** · [Web trực tiếp](https://soctrungkien.github.io/tinywasmsdroid/) · [English (chính)](README.md) · [GitHub](https://github.com/soctrungkien/tinywasmsdroid)
 
 TinyWasmDroid đưa runtime [Tinydroid](https://github.com/zhinea/tinydroid) lên web dưới dạng WebAssembly. Đây là dự án độc lập, không phải của tác giả Tinydroid. Mọi thứ chạy cục bộ trong tab; APK không bao giờ được tải lên.
 
@@ -17,6 +17,17 @@ Trợ lý tuỳ chọn cho socket TCP/UDP thô và upload đầy đủ cho WebVi
 ```bash
 python3 tinywasm-helper.py      # Windows: py tinywasm-helper.py
 curl http://127.0.0.1:8765/health
+```
+
+Hoặc tải trợ lý từ GitHub và chạy bằng **một lệnh** (không cần clone):
+
+```bash
+# Linux / macOS
+curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python3 -
+```
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python -
 ```
 
 Không có trợ lý thì mạng HTTP/HTTPS và WebView vẫn chạy bằng JavaScript của trang (iframe Chrome), chịu quy tắc CORS của trình duyệt.

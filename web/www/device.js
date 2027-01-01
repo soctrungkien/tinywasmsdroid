@@ -2,7 +2,11 @@
 // WebAssembly module is one running app. Starting another app throws the
 // instance away, with all its memory, and starts from nothing.
 'use strict';
-importScripts('webhost.js');
+// The browser-JS host is optional: upstream's own web test serves only
+// index.html/device.js/gamepad.js/packs.json, so a missing webhost.js must
+// not stop the device from starting.
+try { importScripts('webhost.js'); }
+catch (e) { self.WebHost = { call: () => 'ERR 101', emit() { }, pushSaid() { }, upload() { return -1; } }; }
 const APK = 100, STORE = 1000;   // sources below 100 are packs, then the user's APKs, then the store
 const src = {}, sync = new FileReaderSync(), dec = new TextDecoder(), enc = new TextEncoder();
 let heard = false, cfg, module, ex = null, mem, canvas, ctx2d = null, gpu = null, frame = null, gpuDirty = false, gw = 0, gh = 0, W, H, timer = 0, running = false, next = null, frames = 0, busy = 0, saved = 0, now_ = '';

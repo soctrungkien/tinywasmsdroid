@@ -78,6 +78,17 @@ fi
 # ---- demo apps --------------------------------------------------------------
 BT=${BT:-$TOOLS/android-15}
 PF=${PF:-$TOOLS/android-11/android.jar}
+
+# The upstream image carries a prebuilt tinydroid.dex. Rebuild it here so our
+# Java changes (e.g. clipboard events to the host) are always in the browser
+# build, on a developer's machine and in CI alike.
+if [ -x "$BT/aapt2" ] && [ -f "$PF" ] && [ -f "$BT/lib/d8.jar" ]; then
+  say "Rebuilding java/tinydroid into the system image"
+  (cd "$SRC" && SYS="$IMAGE" WSYS="$WORK/no-image-win" bash tools/dev/java.sh)
+else
+  warn "Android build tools missing; keeping the image's prebuilt tinydroid.dex"
+fi
+
 build_apk() { # <apk name> <demo-apps subdirectory>
   local name=$1 dir=$2
   if [ -x "$BT/aapt2" ] && [ -f "$PF" ] && [ -f "$BT/lib/d8.jar" ]; then

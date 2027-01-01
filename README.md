@@ -1,6 +1,6 @@
 # TinyWasmDroid
 
-**Android apps, right in this tab.** · [Tiếng Việt](README.vi.md) · [GitHub](https://github.com/soctrungkien/tinywasmsdroid)
+**Android apps, right in this tab.** · [Live web](https://soctrungkien.github.io/tinywasmsdroid/) · [Tiếng Việt](README.vi.md) · [GitHub](https://github.com/soctrungkien/tinywasmsdroid)
 
 TinyWasmDroid brings the [Tinydroid](https://github.com/zhinea/tinydroid) runtime to the web as WebAssembly. It is an independent project, not owned by the Tinydroid author. Everything runs locally in the browser tab; APKs are never uploaded.
 
@@ -16,6 +16,17 @@ Optional helper for raw TCP/UDP sockets and full WebView file uploads (in `dist/
 ```bash
 python3 tinywasm-helper.py      # Windows: py tinywasm-helper.py
 curl http://127.0.0.1:8765/health
+```
+
+Or pull the helper straight from GitHub and run it in **one command** (no clone needed):
+
+```bash
+# Linux / macOS
+curl -fsSL https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python3 -
+```
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/helper/tinywasm-helper.py | python -
 ```
 
 Without the helper, app HTTP/HTTPS networking and WebView still work through the page's own JavaScript (Chrome iframe), subject to browser CORS rules.
@@ -44,7 +55,7 @@ irm https://raw.githubusercontent.com/soctrungkien/tinywasmsdroid/main/scripts/b
 ## What you get
 
 - Tinydroid's original home screen with English and Vietnamese (`lang/vi.txt`, follows system language; EN / VI switch in the header).
-- 720p portrait display (720×1280) with a Rotate button for landscape (1280×720); Back and Home return in portrait; in fullscreen you can hide the bezel and bottom bar, leaving one arrow to show them again.
+- 720p portrait display (720×1280) with a Rotate button for landscape (1280×720); Back and Home stay visible in both orientations and fullscreen fills the screen without clipping the bottom bar.
 - 8 virtual CPUs and 2 GB RAM; WebGPU with Canvas 2D fallback; F12 logcat (`[logcat] ...`).
 - Install `.apk`, loose split sets, `.xapk`, `.apks`, `.apkm`, `.apk+`, `.zip`; bundles auto-open and clean up. Stored APKs use their package name (old data is migrated automatically).
 - Dark web workbench with Tinydroid's original light home screen.
